@@ -1,0 +1,347 @@
+// Ficsic tech pack version PRE-ALPHA 1
+
+grf {
+    grfid: "XY\02\01";              // 4 bajty, MUSÍ být unikátní. Zvyk: 2 písmena autora + číslo projektu.
+    name: string(STR_GRF_NAME);      // název v seznamu NewGRF (text je v lang/english.lng)
+    desc: string(STR_GRF_DESC);      // popis v seznamu NewGRF
+    version: 1;                      // zvyšuj při každém vydání (ve hře uvidíš, kterou verzi máš)
+    min_compatible_version: 1;       // nejstarší verze, se kterou jsou uložené hry kompatibilní
+}
+
+
+railtypetable { MONO }
+
+
+roadtypetable { ROAD }
+
+
+cargotable { OIL_, GOOD, LVST}
+
+
+
+template tmpl_vlak(x, y) {
+    [x        , y,  12,  28,   -5,  -14]
+    [x +  20  , y,  26,  21,  -16,  -11]
+    [x +  54  , y,  36,  21,  -18,  -15]
+    [x +  98  , y,  26,  21,   -8,  -11]
+    [x + 132  , y,  12,  28,   -5,  -14]
+    [x + 152  , y,  26,  21,  -16,  -11]
+    [x + 186  , y,  36,  21,  -18,  -15]
+    [x + 230  , y,  26,  21,   -8,  -11]
+}
+template tmpl_auto(x, y) {
+    [x        , y,  12,  22,   -5,  -12]
+    [x +  20  , y,  24,  20,  -16,   -9]
+    [x +  52  , y,  32,  16,  -16,   -8]
+    [x +  92  , y,  24,  20,   -8,   -9]
+    [x + 124  , y,  12,  22,   -5,  -12]
+    [x + 144  , y,  24,  20,  -16,   -9]
+    [x + 176  , y,  32,  16,  -16,   -8]
+    [x + 216  , y,  24,  20,   -8,   -9]
+
+}
+template tmpl_vrtulnik(x, y) {
+    [x        , y,  17,  21,   -9,  -10]
+    [x +  25  , y,  28,  19,  -16,   -8]
+    [x +  61  , y,  39,  17,  -23,   -8]
+    [x + 108  , y,  32,  27,  -19,  -16]
+    [x + 148  , y,  16,  29,   -8,  -18]
+    [x + 172  , y,  31,  24,  -13,  -13]
+    [x + 211  , y,  39,  17,  -18,   -8]
+    [x + 258  , y,  34,  19,  -16,   -9]
+}
+template tmpl_rotor(x, y) {
+    [x        , y,  26,  14,  -12,   -5]
+    [x +  34  , y,  34,  18,  -16,   -7]
+    [x +  76  , y,  34,  18,  -16,   -7]
+    [x + 118  , y,  34,  18,  -16,   -7]
+}
+
+
+spriteset(set_lokomotiva, "gfx/lokomotiva.png")   { tmpl_vlak(0, 0) }
+spriteset(set_vagon,      "gfx/vagon.png")        { tmpl_vlak(0, 0) }
+spriteset(set_vagon_plny, "gfx/vagon_plny.png")   { tmpl_vlak(0, 0) }
+spriteset(set_traktor,    "gfx/traktor.png")      { tmpl_auto(0, 0) }
+spriteset(set_truck,      "gfx/truck.png")        { tmpl_auto(0, 0) }
+spriteset(set_fluid,      "gfx/fluid_truck.png")  { tmpl_auto(0, 0) }
+spriteset(set_dron,       "gfx/dron.png")         { tmpl_vrtulnik(0, 0) }
+spriteset(set_cart,       "gfx/factory_cart.png") { tmpl_auto(0, 0) }
+spriteset(set_rotor,      "gfx/rotor.png") { tmpl_rotor(0, 0) }
+
+item(FEAT_TRAINS, lokomotiva) {
+    property {
+        name: string(STR_LOKO);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2032, 1, 1);
+        model_life: 250;
+        vehicle_life: 30;
+        reliability_decay: 20;
+        cost_factor: 40;
+        running_cost_factor: 120;
+        loading_speed: 5;
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+
+        // --- pohon ---
+        track_type: MONO;                    // RAIL / ELRL (jen pod trolejí) / MONO / MGLV
+        engine_class: ENGINE_CLASS_ELECTRIC; // ENGINE_CLASS_STEAM / _DIESEL / _ELECTRIC / _MONORAIL / _MAGLEV
+                                             //   (ovlivňuje zvuk a ikonu v nabídce)
+        running_cost_base: RUNNING_COST_ELECTRIC; // RUNNING_COST_STEAM / _DIESEL / _ELECTRIC / _NONE
+        speed: 369 km/h;                     // max. rychlost; jednotky km/h nebo mph
+        power: 7500 kW;                      // výkon; jednotky kW nebo hp. 0 = vagon (viz níže)
+        weight: 85 ton;                      // hmotnost; jednotky ton nebo kg
+        tractive_effort_coefficient: 0.8;    // součinitel tažné síly 0–1 (výchozí 0.3);
+                                             //   víc = lépe táhne do kopce a rychleji zrychluje
+        air_drag_coefficient: 0;             // odpor vzduchu 0–1; 0 = hra dopočítá sama
+
+        // --- tvar a chování ---
+        length: 8;                           // délka 1–8 (8 = standardní, 2 vozidla na políčko)
+        dual_headed: 0;                      // 1 = lokomotiva má i zadní hlavu (jako u některých dieselů)
+        visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 0, DISABLE_WAGON_POWER);
+                                             // 1. kouř: VISUAL_EFFECT_STEAM / _DIESEL / _ELECTRIC /
+                                             //    _DISABLE (nic) / _DEFAULT (podle engine_class)
+                                             // 2. posun kouře po délce vozidla: -8 až 7
+                                             // 3. DISABLE_WAGON_POWER (běžné) / ENABLE_WAGON_POWER
+        misc_flags: bitmask(TRAIN_FLAG_FLIP);
+                                             // kombinace příznaků (nebo bitmask() = žádný):
+                                             //   TRAIN_FLAG_2CC      dvě barvy firmy
+                                             //   TRAIN_FLAG_TILT     naklápění, rychlejší v zatáčkách
+                                             //   TRAIN_FLAG_MU       jednotka (zvuky jako motorák)
+                                             //   TRAIN_FLAG_FLIP     jde v depu otočit
+                                             //   TRAIN_FLAG_AUTOREFIT přestavba nákladu v zastávce
+
+        // --- náklad (lokomotiva obvykle nic neveze) ---
+        cargo_capacity: 0;                   // kapacita 0–255
+    }
+    graphics {
+        default: set_lokomotiva;
+        additional_text: return string(STR_LOKO_POPIS);
+    }
+}
+
+
+
+switch (FEAT_TRAINS, SELF, sw_vagon_grafika, cargo_count) {
+    0: set_vagon;           // prázdný vagon
+    set_vagon_plny;         // cokoli jiného = něco veze
+}
+
+item(FEAT_TRAINS, vagon) {
+    property {
+        name: string(STR_VAGON);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2032, 1, 1);
+        model_life: 250;
+        vehicle_life: 100;
+        cost_factor: 190;
+        running_cost_factor: 5;
+        running_cost_base: RUNNING_COST_NONE;  // vagon bez vlastních nákladů na palivo
+        loading_speed: 10;
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+
+        track_type: MONO;
+        power: 0;                            // 0 = je to vagon, ne lokomotiva
+        speed: 0 km/h;                       // max. rychlost vagonu (0 = bez omezení)
+        weight: 10 ton;                      // prázdná hmotnost
+        length: 8;
+
+        // --- náklad ---
+        cargo_capacity: 40;                  // kolik jednotek naloží (0–255)
+        default_cargo_type: GOOD;            // náklad při koupi, štítek z cargotable
+        refittable_cargo_classes: ALL_NORMAL_CARGO_CLASSES;      // povolit všechno
+        non_refittable_cargo_classes: bitmask(CC_PASSENGERS);    // kromě cestujících
+    }
+    graphics {
+        default: sw_vagon_grafika;   // místo spritesetu teď switch
+        purchase: set_vagon;         // v nabídce nákupu vždy prázdný
+        additional_text: return string(STR_VAGON_POPIS);
+    }
+}
+
+
+
+item(FEAT_ROADVEHS, traktor) {
+    property {
+        name: string(STR_TRAKTOR);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2030, 1, 1);
+        model_life: 250;
+        vehicle_life: 15;
+        reliability_decay: 20;
+        cost_factor: 120;
+        running_cost_factor: 110;
+        running_cost_base: RUNNING_COST_ROADVEH;  // u silničních vozidel RUNNING_COST_ROADVEH
+        loading_speed: 4;
+        sprite_id: SPRITE_ID_NEW_ROADVEH;
+
+        road_type: ROAD;                     // ROAD = silnice. (Tramvaj: tram_type: ELRL
+                                             //   + misc_flags: bitmask(ROADVEH_FLAG_TRAM))
+        speed: 50 km/h;
+        power: 500 hp;                       // max. 2550 hp (silniční vozidla mají malý rozsah)
+        weight: 12 ton;                      // max. cca 63 t
+        tractive_effort_coefficient: 0.3;    // jen při realistickém zrychlení silničních vozidel
+        air_drag_coefficient: 0;
+        length: 6;                           // 1–8, kratší autobusy/auta mají třeba 6
+        sound_effect: SOUND_DEPARTURE_OLD_BUS; // zvuk při odjezdu, např. SOUND_DEPARTURE_OLD_BUS,
+                                             //   SOUND_DEPARTURE_OLD_RV_1, SOUND_DEPARTURE_OLD_RV_2
+        visual_effect: visual_effect(VISUAL_EFFECT_DIESEL, 0);
+        misc_flags: bitmask();               // ROADVEH_FLAG_2CC / _AUTOREFIT / _TRAM / ...
+
+        cargo_capacity: 35;
+        default_cargo_type: GOOD;
+        refittable_cargo_classes: ALL_NORMAL_CARGO_CLASSES;
+        non_refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    }
+    graphics {
+        default: set_traktor;
+        additional_text: return string(STR_TRAKTOR_POPIS);
+    }
+}
+
+
+item(FEAT_ROADVEHS, truck) {
+    property {
+        name: string(STR_TRUCK);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2030, 6, 1);
+        model_life: 250;
+        vehicle_life: 30;
+        reliability_decay: 20;
+        cost_factor: 240;
+        running_cost_factor: 95;
+        running_cost_base: RUNNING_COST_ROADVEH;
+        loading_speed: 6;
+        sprite_id: SPRITE_ID_NEW_ROADVEH;
+
+        road_type: ROAD;
+        speed: 85 km/h;
+        power: 600 hp;
+        weight: 15 ton;
+        tractive_effort_coefficient: 0.4;
+        length: 6;                           // kratší než autobus
+        sound_effect: SOUND_DEPARTURE_OLD_RV_1;
+        visual_effect: visual_effect(VISUAL_EFFECT_DIESEL, 0);
+        misc_flags: bitmask(ROADVEH_FLAG_AUTOREFIT);
+
+        cargo_capacity: 30;
+        default_cargo_type: GOOD;
+        refittable_cargo_classes: ALL_NORMAL_CARGO_CLASSES;
+        non_refittable_cargo_classes: bitmask(CC_LIQUID, CC_PASSENGERS);
+    }
+    graphics {
+        default: set_truck;
+        additional_text: return string(STR_TRUCK_POPIS);
+    }
+}
+
+
+item(FEAT_ROADVEHS, fluid_truck) {
+    property {
+        name: string(STR_FLUID);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2030, 6, 1);
+        model_life: 250;
+        vehicle_life: 30;
+        reliability_decay: 20;
+        cost_factor: 240;
+        running_cost_factor: 95;
+        running_cost_base: RUNNING_COST_ROADVEH;
+        loading_speed: 6;
+        sprite_id: SPRITE_ID_NEW_ROADVEH;
+
+        road_type: ROAD;
+        speed: 85 km/h;
+        power: 600 hp;
+        weight: 15 ton;
+        tractive_effort_coefficient: 0.4;
+        length: 6;                           // kratší než autobus
+        sound_effect: SOUND_DEPARTURE_OLD_RV_1;
+        visual_effect: visual_effect(VISUAL_EFFECT_DIESEL, 0);
+        misc_flags: bitmask(ROADVEH_FLAG_AUTOREFIT);
+
+        cargo_capacity: 30;
+        default_cargo_type: OIL_;
+        refittable_cargo_classes: bitmask(CC_LIQUID);
+        non_refittable_cargo_classes: bitmask();
+    }
+    graphics {
+        default: set_fluid;
+        additional_text: return string(STR_FLUID_POPIS);
+    }
+}
+
+
+
+item(FEAT_AIRCRAFT, dron) {
+    property {
+        name: string(STR_DRON);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2036, 1, 1);
+        model_life: 250;
+        vehicle_life: 50;
+        reliability_decay: 20;
+        cost_factor: 20;
+        running_cost_factor: 180;             // letadla nemají running_cost_base
+        loading_speed: 30;
+        sprite_id: SPRITE_ID_NEW_AIRCRAFT;
+
+        aircraft_type: AIRCRAFT_TYPE_SMALL;  // AIRCRAFT_TYPE_SMALL (malá letiště) /
+                                             // AIRCRAFT_TYPE_LARGE (jen velká letiště, na malém
+                                             //   hrozí havárie) / AIRCRAFT_TYPE_HELICOPTER
+                                             //   (vrtulník potřebuje navíc grafiku rotoru)
+        speed: 600 km/h;
+        acceleration: 50;                    // NUTNÉ! Výchozí je 0 a letadlo pak nevyjede z hangáru.
+                                             //   1–255; originální vrtulová letadla 18–20, proudová 35–50
+        range: 0;                           // dolet v políčkách, 0 = neomezený
+        sound_effect: SOUND_TAKEOFF_HELICOPTER;     // nebo SOUND_TAKEOFF_PROPELLER
+        misc_flags: bitmask();               // AIRCRAFT_FLAG_2CC / _AUTOREFIT / ...
+
+        passenger_capacity: 60;
+        mail_capacity: 0;
+
+        refittable_cargo_classes: ALL_NORMAL_CARGO_CLASSES;
+        non_refittable_cargo_classes: bitmask();
+        cargo_disallow_refit: [LVST];
+
+    }
+    graphics {
+        default: set_dron;
+        rotor: set_rotor;
+        passenger_capacity: return 60;
+        additional_text: return string(STR_DRON_POPIS);
+    }
+}
+
+item(FEAT_ROADVEHS, factory_cart) {
+    property {
+        name: string(STR_CART);
+        climates_available: ALL_CLIMATES;
+        introduction_date: date(2019, 3, 19);
+        model_life: VEHICLE_NEVER_EXPIRES;
+        vehicle_life: 255;
+        reliability_decay: 1;
+        cost_factor: 10;
+        running_cost_factor: 0;
+        running_cost_base: RUNNING_COST_ROADVEH;
+        loading_speed: 255;
+        sprite_id: SPRITE_ID_NEW_ROADVEH;
+
+        road_type: ROAD;
+        speed: 40 km/h;
+        power: 150 hp;
+        weight: 1 ton;
+        tractive_effort_coefficient: 0.3;
+        length: 2;                           // kratší než autobus
+        sound_effect: SOUND_DEPARTURE_OLD_RV_1;
+        visual_effect: visual_effect(VISUAL_EFFECT_DISABLE, 0);
+        misc_flags: bitmask(ROADVEH_FLAG_AUTOREFIT);
+
+        cargo_capacity: 1;
+        default_cargo_type: GOOD;
+        refittable_cargo_classes: ALL_NORMAL_CARGO_CLASSES;
+        non_refittable_cargo_classes: bitmask();
+    }
+    graphics {
+        default: set_cart;
+        additional_text: return string(STR_CART_POPIS);
+    }
+}
