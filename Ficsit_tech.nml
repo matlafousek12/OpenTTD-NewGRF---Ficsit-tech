@@ -1,10 +1,11 @@
 // Ficsic tech pack version PRE-ALPHA 1
+//Textures done by Lalasek11
 
 grf {
     grfid: "XY\02\01";              // 4 bajty, MUSÍ být unikátní. Zvyk: 2 písmena autora + číslo projektu.
     name: string(STR_GRF_NAME);      // název v seznamu NewGRF (text je v lang/english.lng)
     desc: string(STR_GRF_DESC);      // popis v seznamu NewGRF
-    version: 1;                      // zvyšuj při každém vydání (ve hře uvidíš, kterou verzi máš)
+    version: 2;                      // zvyšuj při každém vydání (ve hře uvidíš, kterou verzi máš)
     min_compatible_version: 1;       // nejstarší verze, se kterou jsou uložené hry kompatibilní
 }
 
@@ -29,6 +30,7 @@ template tmpl_vlak(x, y) {
     [x + 186  , y,  36,  21,  -18,  -15]
     [x + 230  , y,  26,  21,   -8,  -11]
 }
+
 template tmpl_auto(x, y) {
     [x        , y,  12,  22,   -5,  -12]
     [x +  20  , y,  24,  20,  -16,   -9]
@@ -40,6 +42,7 @@ template tmpl_auto(x, y) {
     [x + 216  , y,  24,  20,   -8,   -9]
 
 }
+
 template tmpl_vrtulnik(x, y) {
     [x        , y,  17,  21,   -9,  -10]
     [x +  25  , y,  28,  19,  -16,   -8]
@@ -50,11 +53,23 @@ template tmpl_vrtulnik(x, y) {
     [x + 211  , y,  39,  17,  -18,   -8]
     [x + 258  , y,  34,  19,  -16,   -9]
 }
+
 template tmpl_rotor(x, y) {
     [x        , y,  26,  14,  -12,   -5]
     [x +  34  , y,  34,  18,  -16,   -7]
     [x +  76  , y,  34,  18,  -16,   -7]
     [x + 118  , y,  34,  18,  -16,   -7]
+}
+
+template tmpl_auto_kratke(x, y, h) {
+    [x      , y, 12, 22,  -5      , -12 - 2*h]
+    [x +  20, y, 24, 20, -16      ,  -9      ]
+    [x +  52, y, 32, 16, -16 + 4*h,  -8      ]
+    [x +  92, y, 24, 20,  -8      ,  -9      ]
+    [x + 124, y, 12, 22,  -5      , -12 + 2*h]
+    [x + 144, y, 24, 20, -16      ,  -9      ]
+    [x + 176, y, 32, 16, -16 - 4*h,  -8      ]
+    [x + 216, y, 24, 20,  -8      ,  -9      ]
 }
 
 
@@ -65,8 +80,8 @@ spriteset(set_traktor,    "gfx/traktor.png")      { tmpl_auto(0, 0) }
 spriteset(set_truck,      "gfx/truck.png")        { tmpl_auto(0, 0) }
 spriteset(set_fluid,      "gfx/fluid_truck.png")  { tmpl_auto(0, 0) }
 spriteset(set_dron,       "gfx/dron.png")         { tmpl_vrtulnik(0, 0) }
-spriteset(set_cart,       "gfx/factory_cart.png") { tmpl_auto(0, 0) }
 spriteset(set_rotor,      "gfx/rotor.png") { tmpl_rotor(0, 0) }
+spriteset(set_cart, "gfx/factory_cart.png") { tmpl_auto_kratke(0, 0, 2) }
 
 item(FEAT_TRAINS, lokomotiva) {
     property {
@@ -330,7 +345,7 @@ item(FEAT_ROADVEHS, factory_cart) {
         power: 150 hp;
         weight: 1 ton;
         tractive_effort_coefficient: 0.3;
-        length: 2;                           // kratší než autobus
+        length: 3;                           // kratší než autobus
         sound_effect: SOUND_DEPARTURE_OLD_RV_1;
         visual_effect: visual_effect(VISUAL_EFFECT_DISABLE, 0);
         misc_flags: bitmask(ROADVEH_FLAG_AUTOREFIT);
