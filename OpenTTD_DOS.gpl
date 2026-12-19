@@ -1,0 +1,260 @@
+GIMP Palette
+Name: OpenTTD DOS
+Columns: 16
+#
+  0   0 255	index 0
+ 16  16  16	index 1
+ 32  32  32	index 2
+ 48  48  48	index 3
+ 64  64  64	index 4
+ 80  80  80	index 5
+100 100 100	index 6
+116 116 116	index 7
+132 132 132	index 8
+148 148 148	index 9
+168 168 168	index 10
+184 184 184	index 11
+200 200 200	index 12
+216 216 216	index 13
+232 232 232	index 14
+252 252 252	index 15
+ 52  60  72	index 16
+ 68  76  92	index 17
+ 88  96 112	index 18
+108 116 132	index 19
+132 140 152	index 20
+156 160 172	index 21
+176 184 196	index 22
+204 208 220	index 23
+ 48  44   4	index 24
+ 64  60  12	index 25
+ 80  76  20	index 26
+ 96  92  28	index 27
+120 120  64	index 28
+148 148 100	index 29
+176 176 132	index 30
+204 204 168	index 31
+ 72  44   4	index 32
+ 88  60  20	index 33
+104  80  44	index 34
+124 104  72	index 35
+152 132  92	index 36
+184 160 120	index 37
+212 188 148	index 38
+244 220 176	index 39
+ 64   0   4	index 40
+ 88   4  16	index 41
+112  16  32	index 42
+136  32  52	index 43
+160  56  76	index 44
+188  84 108	index 45
+204 104 124	index 46
+220 132 144	index 47
+236 156 164	index 48
+252 188 192	index 49
+252 208   0	index 50
+252 232  60	index 51
+252 252 128	index 52
+ 76  40   0	index 53
+ 96  60   8	index 54
+116  88  28	index 55
+136 116  56	index 56
+156 136  80	index 57
+176 156 108	index 58
+196 180 136	index 59
+ 68  24   0	index 60
+ 96  44   4	index 61
+128  68   8	index 62
+156  96  16	index 63
+184 120  24	index 64
+212 156  32	index 65
+232 184  16	index 66
+252 212   0	index 67
+252 248 128	index 68
+252 252 192	index 69
+ 32   4   0	index 70
+ 64  20   8	index 71
+ 84  28  16	index 72
+108  44  28	index 73
+128  56  40	index 74
+148  72  56	index 75
+168  92  76	index 76
+184 108  88	index 77
+196 128 108	index 78
+212 148 128	index 79
+  8  52   0	index 80
+ 16  64   0	index 81
+ 32  80   4	index 82
+ 48  96   4	index 83
+ 64 112  12	index 84
+ 84 132  20	index 85
+104 148  28	index 86
+128 168  44	index 87
+ 28  52  24	index 88
+ 44  68  32	index 89
+ 60  88  48	index 90
+ 80 104  60	index 91
+104 124  76	index 92
+128 148  92	index 93
+152 176 108	index 94
+180 204 124	index 95
+ 16  52  24	index 96
+ 32  72  44	index 97
+ 56  96  72	index 98
+ 76 116  88	index 99
+ 96 136 108	index 100
+120 164 136	index 101
+152 192 168	index 102
+184 220 200	index 103
+ 32  24   0	index 104
+ 56  28   0	index 105
+ 72  40   4	index 106
+ 88  52  12	index 107
+104  64  24	index 108
+124  84  44	index 109
+140 108  64	index 110
+160 128  88	index 111
+ 76  40  16	index 112
+ 96  52  24	index 113
+116  68  40	index 114
+136  84  56	index 115
+164  96  64	index 116
+184 112  80	index 117
+204 128  96	index 118
+212 148 112	index 119
+224 168 128	index 120
+236 188 148	index 121
+ 80  28   4	index 122
+100  40  20	index 123
+120  56  40	index 124
+140  76  64	index 125
+160 100  96	index 126
+184 136 136	index 127
+ 36  40  68	index 128
+ 48  52  84	index 129
+ 64  64 100	index 130
+ 80  80 116	index 131
+100 100 136	index 132
+132 132 164	index 133
+172 172 192	index 134
+212 212 224	index 135
+ 40  20 112	index 136
+ 64  44 144	index 137
+ 88  64 172	index 138
+104  76 196	index 139
+120  88 224	index 140
+140 104 252	index 141
+160 136 252	index 142
+188 168 252	index 143
+  0  24 108	index 144
+  0  36 132	index 145
+  0  52 160	index 146
+  0  72 184	index 147
+  0  96 212	index 148
+ 24 120 220	index 149
+ 56 144 232	index 150
+ 88 168 240	index 151
+128 196 252	index 152
+188 224 252	index 153
+ 16  64  96	index 154
+ 24  80 108	index 155
+ 40  96 120	index 156
+ 52 112 132	index 157
+ 80 140 160	index 158
+116 172 192	index 159
+156 204 220	index 160
+204 240 252	index 161
+172  52  52	index 162
+212  52  52	index 163
+252  52  52	index 164
+252 100  88	index 165
+252 144 124	index 166
+252 184 160	index 167
+252 216 200	index 168
+252 244 236	index 169
+ 72  20 112	index 170
+ 92  44 140	index 171
+112  68 168	index 172
+140 100 196	index 173
+168 136 224	index 174
+200 176 248	index 175
+208 184 255	index 176
+232 208 252	index 177
+ 60   0   0	index 178
+ 92   0   0	index 179
+128   0   0	index 180
+160   0   0	index 181
+196   0   0	index 182
+224   0   0	index 183
+252   0   0	index 184
+252  80   0	index 185
+252 108   0	index 186
+252 136   0	index 187
+252 164   0	index 188
+252 192   0	index 189
+252 220   0	index 190
+252 252   0	index 191
+204 136   8	index 192
+228 144   4	index 193
+252 156   0	index 194
+252 176  48	index 195
+252 196 100	index 196
+252 216 152	index 197
+  8  24  88	index 198
+ 12  36 104	index 199
+ 20  52 124	index 200
+ 28  68 140	index 201
+ 40  92 164	index 202
+ 56 120 188	index 203
+ 72 152 216	index 204
+100 172 224	index 205
+ 92 156  52	index 206
+108 176  64	index 207
+124 200  76	index 208
+144 224  92	index 209
+224 244 252	index 210
+200 236 248	index 211
+180 220 236	index 212
+132 188 216	index 213
+ 88 152 172	index 214
+244   0 244	index 215
+245   0 245	index 216
+246   0 246	index 217
+247   0 247	index 218
+248   0 248	index 219
+249   0 249	index 220
+250   0 250	index 221
+251   0 251	index 222
+252   0 252	index 223
+253   0 253	index 224
+254   0 254	index 225
+255   0 255	index 226
+ 76  24   8	index 227
+108  44  24	index 228
+144  72  52	index 229
+176 108  84	index 230
+210 146 126	index 231
+252  60   0	index 232
+252  84   0	index 233
+252 104   0	index 234
+252 124   0	index 235
+252 148   0	index 236
+252 172   0	index 237
+252 196   0	index 238
+ 64   0   0	index 239
+255   0   0	index 240
+ 48  48   0	index 241
+ 64  64   0	index 242
+ 80  80   0	index 243
+255 255   0	index 244
+ 32  68 112	index 245
+ 36  72 116	index 246
+ 40  76 120	index 247
+ 44  80 124	index 248
+ 48  84 128	index 249
+ 72 100 144	index 250
+100 132 168	index 251
+216 244 252	index 252
+ 96 128 164	index 253
+ 68  96 140	index 254
+255 255 255	index 255

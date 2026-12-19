@@ -1,0 +1,22 @@
+##grflangid 0x01
+# Texty pro GRF. Format:  NAZEV_TEXTU :text, ktery uvidis ve hre
+# english.lng je zakladni jazyk; pouzije se vzdy, kdyz chybi preklad.
+
+STR_GRF_NAME       :Ficsit tech PRE-ALPHA-2
+STR_GRF_DESC       :A NewGRF that adds technology from the famous factory-building game Satisfactory. This NewGRF includes 8 all new vehicles inspired from the previously mentioned game. You will be able to start buying these vehicles after the year 2030 with one exception.{}Added vehicles include: Ficsit Factory Cart, Ficsit Monorail Locomotive, Fiscit Tractor, Ficsit Truck,Ficsit Fluid Truck, the Ficsit Drone and Ficsit Freight Cart.{}Ficsit, Construct, Automate, Explore & Exploit.
+
+STR_LOKO           :Ficsit Monorail Locomotive "Leif"
+STR_VAGON          :Ficsit Freight Cart
+STR_TRAKTOR        :Ficsit Tractor "Sugarcube"
+STR_TRUCK          :Ficsit Truck "The Unit"
+STR_FLUID          :Ficsit Fluid Truck "The Soda Can"
+STR_DRON           :Ficsit Drone
+STR_CART           :Ficsit Factory Cart
+
+STR_LOKO_POPIS       :{}{ORANGE}CHOO CHOO MOTHERF*CKER
+STR_VAGON_POPIS      :{}{ORANGE}Just a wagon, what else should I say?
+STR_TRAKTOR_POPIS    :{}{ORANGE}Cheap
+STR_TRUCK_POPIS      :{}{ORANGE}BIG
+STR_FLUID_POPIS      :{}{ORANGE}Gut for getting milk
+STR_DRON_POPIS       :{}{ORANGE}Weeeeeeeeeeeeeeeeeeeeeeeeee
+STR_CART_POPIS       :{}{ORANGE}Cute lil golf cart :3
